@@ -333,7 +333,7 @@ Glossaire
     Capacité d'exécuter plusieurs programmes simultanément.
 
    contexte
-    Structure de données maintenue pas le noyau du système d'exploitation qui contient toutes les informations nécessaires pour poursuivre l'exécution d'un programme.
+    Structure de données maintenue par le noyau du système d'exploitation qui contient toutes les informations nécessaires pour poursuivre l'exécution d'un programme.
 
    changement de contexte
     Passage de l'exécution du programme A au programme B.

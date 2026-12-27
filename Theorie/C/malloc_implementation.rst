@@ -116,6 +116,8 @@ On observe tout d'abord que, bien qu'elle soit une multiple de 8, le facteur d'a
 La raison est que la zone nécessaire pour ``a`` ne contient pas seulement les octets retournés mais aussi des métadonnées nécessaires à l'algorithme de gestion de la mémoire dynamique.
 La zone réservée pour ``c`` est elle encore 16 octets plus loin que celle pour ``b``, son adresse de démarrage est ainsi alignée sur le facteur d'alignement de 8.
 
+Remarque : les métadonnées et l'alignement ne suffisent pas à eux seuls à expliquer ces adresses. Si la zone de ``a`` (métadonnées + 1 octet) devait dépasser 8 octets, les métadonnées occuperaient plus de 7 octets, et la zone de ``b`` (métadonnées + 9 octets) devrait alors être arrondie à 24 octets — or ``c`` n'est que 16 octets plus loin. En pratique, l'implémentation de malloc(3) sous Linux impose une taille minimale de bloc de 16 octets : toute demande, aussi petite soit-elle, réserve au moins 16 octets dans le heap. C'est cette taille minimale qui explique que les trois zones de cet exemple (demandes de 1, 9 et 1 octets) occupent chacune exactement 16 octets.
+
 Objectifs
 ---------
 
